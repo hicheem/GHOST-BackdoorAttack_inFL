@@ -1,0 +1,22 @@
+
+Bootstrap: docker
+From: continuumio/miniconda3:latest
+
+%files
+    environment.yaml /opt/environment.yaml
+
+%post
+
+    ENV_NAME='fl'
+    CONFIG_FILE='/opt/environment.yaml'
+
+    /opt/conda/bin/conda env create -f ${CONFIG_FILE} -n ${ENV_NAME}
+    
+    /opt/conda/bin/conda clean -afy
+
+%environment
+    export ENV_NAME="fl"
+    export PATH="/opt/conda/envs/${ENV_NAME}/bin:$PATH"
+
+%runscript
+    source /opt/conda/bin/activate $ENV_NAME
